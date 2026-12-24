@@ -21,21 +21,29 @@ input[type=text]{width:100%;max-width:420px;font:1rem monospace;padding:12px;bor
 .frame{position:relative;width:min(66vw,300px);aspect-ratio:1;border:3px solid #ffe49a;border-radius:18px;box-shadow:0 0 0 100vmax rgba(0,0,0,.6)}
 #s-go{text-align:center}#s-set{justify-content:flex-start}#hint{position:absolute;bottom:12vh;left:0;right:0;color:#ddd;text-shadow:0 1px 4px #000}
 #msg{min-height:1.5em;color:#999;margin:18px 0;max-width:340px}
-.card{position:relative;width:min(88vw,62vh,420px);aspect-ratio:1;border-radius:4%;padding:7% 6%;display:flex;flex-direction:column;align-items:center;color:#fff;font-family:Georgia,serif;
- background:radial-gradient(circle at 50% 42%,#3b1a1c 0,#1c0c0f 58%,#0c0507 100%);box-shadow:0 10px 40px rgba(0,0,0,.6),0 0 0 1px rgba(255,215,138,.15);overflow:hidden}
-.card>svg.deco{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.card>div{position:relative;z-index:1}
-.card .ar{margin-top:6%;height:19%;display:flex;align-items:flex-end;justify-content:center;font-size:clamp(14px,5vw,22px);font-weight:700;line-height:1.15;overflow:hidden}
-.card .yr{height:22%;display:flex;align-items:center;font-size:clamp(46px,17vw,84px);font-weight:700;color:#ffd78a;text-shadow:0 0 14px rgba(255,170,60,.55),0 2px 0 rgba(0,0,0,.5);line-height:1}
-.card .ti{height:20%;font-style:italic;font-size:clamp(13px,4.4vw,20px);line-height:1.15;overflow:hidden}
-.card .act{position:absolute!important;left:50%;bottom:7%;transform:translateX(-50%);width:84%;height:15%;background:rgba(255,255,255,.08);border:1px solid rgba(255,215,138,.35);border-radius:99px;display:flex;align-items:center;gap:3%;padding:0 3%;color:#ffe49a;font-weight:700;font-size:clamp(12px,4vw,18px)}
-.card .act .ic{flex:none;height:78%;aspect-ratio:1;border-radius:50%;background:#fff;color:#111;display:flex;align-items:center;justify-content:center}
-.card .act .ic svg{width:70%;height:70%}.card .act .al{flex:1;text-align:center}
+/* kaartje: zelfde maten als het geprinte kaartje van 60 mm (1 mm = var(--u)) */
+.card{position:relative;width:min(88vw,62vh,420px);aspect-ratio:1;container-type:size;border-radius:1.5%;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.7)}
+.card .c{--u:calc(100cqw / 60);position:relative;width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:calc(4.5*var(--u));overflow:hidden;color:#fff;font-family:Georgia,'Times New Roman',serif}
+.card .c::before{content:"";position:absolute;inset:calc(2*var(--u));border:calc(.35*var(--u)) solid rgba(255,215,120,.85);border-radius:calc(3*var(--u));pointer-events:none}
+.card .k0{background:radial-gradient(circle at 50% 35%,#e04a4f 0,#b3202b 55%,#7c0f1b 100%)}.card .k1{background:radial-gradient(circle at 50% 35%,#3f9b5f 0,#1f6b3c 55%,#123f25 100%)}.card .k2{background:radial-gradient(circle at 50% 35%,#a63a5a 0,#7a1f3d 55%,#4a1026 100%)}.card .k3{background:radial-gradient(circle at 50% 35%,#b8791a 0,#8a5208 55%,#5e3604 100%)}
+.card .z5::before{display:none}
+.card .z5.k0{background:radial-gradient(circle at 50% 42%,#3b1a1c 0,#1c0c0f 58%,#0c0507 100%)}.card .z5.k1{background:radial-gradient(circle at 50% 42%,#173327 0,#0b1a13 58%,#050c09 100%)}.card .z5.k2{background:radial-gradient(circle at 50% 42%,#1d2740 0,#0e1424 58%,#060914 100%)}.card .z5.k3{background:radial-gradient(circle at 50% 42%,#3a2a14 0,#1c1409 58%,#0d0904 100%)}
+.card .deco{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.card .ar,.card .yr,.card .ti{position:relative;z-index:1;width:100%;display:flex;justify-content:center;overflow:hidden}
+.card .ar{font:700 calc(3.6*var(--u))/1.15 Georgia,serif;height:calc(12.6*var(--u));align-items:flex-end}
+.card .yr{font:700 calc(12*var(--u))/1 Georgia,serif;height:calc(13*var(--u));align-items:center;color:#ffe49a;text-shadow:0 calc(.4*var(--u)) 0 rgba(0,0,0,.35)}
+.card .z5 .yr{color:#ffd78a;text-shadow:0 0 calc(1.6*var(--u)) rgba(255,170,60,.55),0 calc(.4*var(--u)) 0 rgba(0,0,0,.5)}
+.card .ti{font:italic calc(3.2*var(--u))/1.15 Georgia,serif;height:calc(11.2*var(--u));align-items:flex-start}
+.card .ar>span,.card .ti>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;text-align:center;width:100%}
+.card .act{position:absolute;z-index:1;bottom:calc(4.2*var(--u));left:50%;transform:translateX(-50%);width:calc(51*var(--u));box-sizing:border-box;display:flex;align-items:center;justify-content:flex-start;gap:calc(1.8*var(--u));white-space:nowrap;padding:calc(.8*var(--u)) calc(2.8*var(--u)) calc(.8*var(--u)) calc(.8*var(--u));background:rgba(0,0,0,.28);border-radius:calc(5*var(--u))}
+.card .z5 .act{background:rgba(255,255,255,.08);border:calc(.2*var(--u)) solid rgba(255,215,138,.35)}
+.card .ic{width:calc(8*var(--u));height:calc(8*var(--u));border-radius:50%;background:#fff;color:#1a1a1a;display:flex;align-items:center;justify-content:center;flex:none}
+.card .ic svg{width:calc(6.2*var(--u));height:calc(6.2*var(--u))}
+.card .al{font:700 calc(2.9*var(--u))/1.1 Georgia,serif;color:#ffe49a;text-align:center;flex:1}
 .note{margin-top:12px;color:#777;font-size:.85rem}
 .play{font-size:4rem;opacity:.25;margin-bottom:28px}
 .stack{display:flex;flex-direction:column;gap:12px;width:min(84vw,360px);margin-top:18px}.stack button{width:100%;font-size:1.25rem;padding:18px 20px;border-radius:18px}.stack button.big{font-size:1.5rem;padding:22px 20px}
 #msg.l{font-size:2rem;color:#ffd78a;font-family:Georgia,serif;font-style:italic;margin:6px 0 22px}
-.card{box-shadow:0 0 0 2px rgba(233,196,106,.75),0 0 0 6px rgba(233,196,106,.12),0 0 34px rgba(255,170,60,.28),0 14px 40px rgba(0,0,0,.7)!important}
 body.xmas{background:radial-gradient(circle at 50% 45%,#4a2226 0,#2a1215 55%,#160a0c 100%) fixed}
 #gar,#snow{display:none}
 body.xmas{background:radial-gradient(circle at 50% 45%,#3b1a1c 0,#1c0c0f 55%,#0c0507 100%) fixed}
@@ -248,6 +256,32 @@ function garland(){const rnd=g5rng(7);
 function theme(){const x=(LS('th')||'zwart')==='kerst';document.documentElement.style.setProperty('--go',(+LS('go')||0)+'px');if($('gow'))$('gow').hidden=!x;document.body.classList.toggle('xmas',x);
   document.querySelector('meta[name=theme-color]').setAttribute('content',x?'#1c0c0f':'#000000');
   if(x&&!$('gar').innerHTML){$('gar').innerHTML=garland();let sn='';for(let i=0;i<28;i++){const sz=2+Math.random()*4;sn+=`<i style="left:${(Math.random()*100).toFixed(1)}%;width:${sz.toFixed(1)}px;height:${sz.toFixed(1)}px;animation-duration:${(9+Math.random()*12).toFixed(1)}s;animation-delay:-${(Math.random()*20).toFixed(1)}s;opacity:${(.25+Math.random()*.5).toFixed(2)}"></i>`}$('snow').innerHTML=sn}}
+/* ---------- ontwerp 1: cirkels van lichtjes (achterkant), overgenomen uit de kaartjes-maker ---------- */
+const ICONS=[
+['f','<path d="M0-5L-3-1H-1.5L-4 2.6H-1V4.6H1V2.6H4L1.5-1H3Z"/>'],
+['f','<path d="M-3 .2L0-4.6 3 .2Z"/><circle cx="0" cy="-4.8" r=".9"/><rect x="-3.4" y="-.4" width="6.8" height="1.3" rx=".6"/><circle cx="0" cy="2.2" r="2" fill="none" stroke-width=".6"/><path d="M-2 2.8Q0 6 2 2.8Q0 4.2-2 2.8Z"/>'],
+['s','<path transform="rotate(12)" d="M2 5V-.5C2-3.2.5-4.6-1.3-4.6C-3.1-4.6-4.3-3.4-4.3-1.8" stroke-width="1.7" stroke-linecap="butt" stroke-dasharray="1.2 1"/>'],
+['f','<path d="M-2.5-4.2H1.5V.5L4 2.6Q4.6 4.8 2.2 4.6L-1 2.5Q-2.5 1.5-2.5 0Z"/><rect x="-3.1" y="-5" width="5.2" height="1.7" rx=".5"/>'],
+['f','<path d="M-5-2Q0 3 5-2" fill="none" stroke-width=".5"/><ellipse cx="-2.5" cy=".9" rx=".8" ry="1.1"/><ellipse cx="0" cy="1.8" rx=".8" ry="1.1"/><ellipse cx="2.5" cy=".9" rx=".8" ry="1.1"/>'],
+['s','<path d="M0 0L0.00 -5.00M0.00 -3.50L-1.06 -4.56M0.00 -3.50L1.06 -4.56M0.00 -1.90L-0.95 -2.45M0.00 -1.90L0.95 -2.45M0 0L4.33 -2.50M3.03 -1.75L3.42 -3.20M3.03 -1.75L4.48 -1.36M1.65 -0.95L1.65 -2.05M1.65 -0.95L2.60 -0.40M0 0L4.33 2.50M3.03 1.75L4.48 1.36M3.03 1.75L3.42 3.20M1.65 0.95L2.60 0.40M1.65 0.95L1.65 2.05M0 0L0.00 5.00M0.00 3.50L1.06 4.56M0.00 3.50L-1.06 4.56M0.00 1.90L0.95 2.45M0.00 1.90L-0.95 2.45M0 0L-4.33 2.50M-3.03 1.75L-3.42 3.20M-3.03 1.75L-4.48 1.36M-1.65 0.95L-1.65 2.05M-1.65 0.95L-2.60 0.40M0 0L-4.33 -2.50M-3.03 -1.75L-4.48 -1.36M-3.03 -1.75L-3.42 -3.20M-1.65 -0.95L-2.60 -0.40M-1.65 -0.95L-1.65 -2.05"/>'],
+['f','<path d="M-4 2.5Q-3-3.5 2.2-3.8Q2.6-1 4.2 2.5Z"/><rect x="-4.6" y="2.2" width="9.2" height="1.9" rx=".9"/><circle cx="2.6" cy="-4" r="1.1"/>'],
+['f','<circle r="3.2" fill="none" stroke-width="1.6" stroke-dasharray=".9 .45"/><circle cx="-2.2" cy="-2.2" r=".6"/><circle cx="2.4" cy="-1.4" r=".6"/><circle cx="-1" cy="-3.1" r=".6"/><path d="M0 3.2L-2 5V2.2Z M0 3.2L2 5V2.2Z"/>'],
+['f','<path d="M0 5V0" fill="none" stroke-width=".6"/><ellipse cx="-2.2" cy="-1.5" rx=".9" ry="2.3" transform="rotate(40 -2.2 -1.5)"/><ellipse cx="2.2" cy="-1.5" rx=".9" ry="2.3" transform="rotate(-40 2.2 -1.5)"/><ellipse cx="0" cy="-2.8" rx=".9" ry="2.3"/><circle cx="-.9" cy="2" r=".9"/><circle cx=".9" cy="2.4" r=".9"/><circle cx="0" cy="3.6" r=".9"/>'],
+['f','<path d="M-2.2-.5H2.2L1.2 3.4Q0 4.4-1.2 3.4Z"/><path d="M-1.6-.6L-2.6-3.8M-2.2-2.4L-3.8-2.9M1.6-.6L2.6-3.8M2.2-2.4L3.8-2.9" fill="none" stroke-width=".7" stroke-linecap="round"/><circle cx="0" cy="3.6" r=".9"/>'],
+['f','<circle cx="0" cy="-3.2" r="1.6"/><path d="M-1.2-1.8H1.2L4.2-.8Q4.9 .2 3.9 .8L1.9 .4 2.6 4.4Q2.2 5.2 1.3 4.9L0 3-1.3 4.9Q-2.2 5.2-2.6 4.4L-1.9 .4-3.9 .8Q-4.9 .2-4.2-.8Z"/>'],
+['s','<rect x="-3.5" y="-.5" width="7" height="5"/><rect x="-4" y="-2.5" width="8" height="2"/><path d="M0-2.5V4.5M0-2.5Q-2-5-3-3.6Q-2-2.6 0-2.5Q2-5 3-3.6Q2-2.6 0-2.5"/>']];
+function pattern(n,front){
+  const S=front?[[7.5,7.5],[52.5,7.5],[7.5,52.5],[52.5,52.5]]:[[11,9],[30,9],[49,9],[20,21],[40,21],[11,33],[30,33],[49,33],[20,45],[40,45],[11,55],[49,55]];
+  const sc=front?.5:.62;let s='';
+  S.forEach(([x,y],i)=>{const ic=ICONS[(i*5+n*7)%12],rot=((i*37+n*13)%50)-25;
+    const at=ic[0]==='s'?'fill="none" stroke="#fff" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round"':'fill="#fff" stroke="#fff" stroke-width=".25" stroke-linejoin="round"';
+    s+=`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${sc})" opacity="${front?.32:.2}" ${at}>${ic[1]}</g>`});
+  return s}
+function backDeco(z5,n,corners){
+  if(z5)return garBack(n);
+  let s='<rect x="3.6" y="3.6" width="52.8" height="52.8" rx="2" fill="none" stroke="#ffe49a" stroke-width=".15" stroke-dasharray=".8 .8" opacity=".6"/>'+pattern(n,false);
+  if(corners)[[2,2],[58,2],[2,58],[58,58]].forEach(([x,y])=>{s+=`<path transform="translate(${x} ${y})" d="M0-2.8L.8-.8 2.8 0 .8.8 0 2.8-.8.8-2.8 0-.8-.8Z" fill="#ffe49a"/>`});
+  return s}
 async function showCard(){
   let c=CARDS[cur],note='';
   if(!c){
@@ -256,9 +290,18 @@ async function showCard(){
       note='Gegevens van Spotify, het jaar kan van de heruitgave zijn.'}
     catch(e){c={artist:'Onbekend',title:'Kon gegevens niet ophalen',year:'?'}}}
   const a=c.act&&ACT[c.act];
-  $('card').innerHTML=`<svg class="deco" viewBox="0 0 60 60" aria-hidden="true">${garBack(hashId(cur))}</svg><div class="ar"><span>${esc(c.artist)}</span></div><div class="yr">${esc(c.year)}</div><div class="ti"><span>${esc(c.title)}</span></div>`+
-    (a?`<div class="act"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${a.s}</svg></span><span class="al">${esc(a.l)}</span></div>`:'');
-  $('cnote').textContent=note;show('s-card')}
+  /* uiterlijk zoals geprint: ontwerp (d), kleur (k), volgnummer voor de versiering (n), hoeksterren (c) */
+  const lk=c.look||{d:'5',k:0,n:hashId(cur),c:0},z5=String(lk.d)==='5',n=+lk.n||0,k=(+lk.k||0)%4;
+  $('card').innerHTML=`<div class="c k${k}${z5?' z5':''}"><svg class="deco" viewBox="0 0 60 60" aria-hidden="true">${backDeco(z5,n,lk.c)}</svg><div class="ar"><span>${esc(c.artist)}</span></div><div class="yr">${esc(c.year)}</div><div class="ti"><span>${esc(c.title)}</span></div>`+
+    (a?`<div class="act"><span class="ic">${actIcon(c.act)}</span><span class="al">${esc(a.l)}</span></div>`:'')+'</div>';
+  $('cnote').textContent=note;show('s-card');fitAct()}
+const actIcon=a=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ACT[a].s}</svg>`;
+/* zelfde regel als de kaartjes-maker: actiebalk zo breed als de langste actie */
+function fitAct(){const box=$('card').querySelector('.c'),act=box&&box.querySelector('.act');if(!act)return;
+  const p=document.createElement('div');p.className='act';p.style.cssText='visibility:hidden;left:0;top:0;bottom:auto;transform:none;width:auto';box.appendChild(p);
+  let w=0;Object.keys(ACT).forEach(x=>{p.innerHTML=`<span class="ic">${actIcon(x)}</span><span class="al">${esc(ACT[x].l)}</span>`;w=Math.max(w,p.getBoundingClientRect().width)});
+  p.remove();if(w)act.style.width=(w/box.getBoundingClientRect().width*100).toFixed(3)+'%'}
+addEventListener('resize',()=>{if($('s-card').classList.contains('on'))fitAct()});
 
 /* ---------- scannen ---------- */
 const parse=t=>{const m=/(?:spotify:track:|open\.spotify\.com\/(?:intl-[a-z]+\/)?track\/)([A-Za-z0-9]{22})/.exec(t||'');return m&&m[1]};
