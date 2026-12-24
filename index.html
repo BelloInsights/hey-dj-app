@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="nl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Hey DJ</title>
+<meta name="color-scheme" content="only dark"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Hey DJ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png">
 <style>
+:root{color-scheme:only dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#000;color:#eee;font:16px/1.45 system-ui,sans-serif;overflow:hidden}
 .scr{position:fixed;inset:0;z-index:1;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;overflow:auto}
@@ -262,7 +263,7 @@ function garland(){const rnd=g5rng(7);
   [[16,'r'],[38,'y'],[60,'g'],[82,'r'],[104,'y']].forEach(([x,c],i)=>{body+=g5ball(x,9.2+Math.sin(x/11)*1.4,1.35,c)});
   body+=g5bow(4,4.2,.8,-20)+g5bow(116,4.2,.8,20)+g5bow(60,3.8,.75,0);
   return `<svg viewBox="0 0 120 14" preserveAspectRatio="xMidYMin slice">${G5}${body}</svg>`}
-function theme(){const x=(LS('th')||'zwart')==='kerst';document.documentElement.style.setProperty('--go',(+LS('go')||0)+'px');if($('gow'))$('gow').hidden=!x;document.body.classList.toggle('xmas',x);
+function theme(){const x=(LS('th')||'kerst')==='kerst';document.documentElement.style.setProperty('--go',(+LS('go')||0)+'px');if($('gow'))$('gow').hidden=!x;document.body.classList.toggle('xmas',x);
   document.querySelector('meta[name=theme-color]').setAttribute('content',x?'#1c0c0f':'#000000');
   if(x&&!$('gar').innerHTML){$('gar').innerHTML=garland();let sn='';for(let i=0;i<28;i++){const sz=2+Math.random()*4;sn+=`<i style="left:${(Math.random()*100).toFixed(1)}%;width:${sz.toFixed(1)}px;height:${sz.toFixed(1)}px;animation-duration:${(9+Math.random()*12).toFixed(1)}s;animation-delay:-${(Math.random()*20).toFixed(1)}s;opacity:${(.25+Math.random()*.5).toFixed(2)}"></i>`}$('snow').innerHTML=sn}}
 /* ---------- ontwerp 1: cirkels van lichtjes (achterkant), overgenomen uit de kaartjes-maker ---------- */
@@ -350,7 +351,7 @@ async function startScan(){
 function stopScan(){scanning=false;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}try{wake&&wake.release()}catch(e){}wake=null}
 
 /* ---------- instellingen ---------- */
-function openSet(){stopScan();$('pm').value=MODE();pmUI();$('th').value=LS('th')||'zwart';$('go').value=+LS('go')||0;$('redir').textContent=REDIR;$('cid').value=LS('cid')||'';$('devn').textContent=LS('devname')||'automatisch (telefoon)';$('impn').textContent=Object.keys(CARDS).length?Object.keys(CARDS).length+' kaartjes geladen'+(REPO?' ('+REPO+' uit cards.json)':''):'';show('s-set')}
+function openSet(){stopScan();$('pm').value=MODE();pmUI();$('th').value=LS('th')||'kerst';$('go').value=+LS('go')||0;$('redir').textContent=REDIR;$('cid').value=LS('cid')||'';$('devn').textContent=LS('devname')||'automatisch (telefoon)';$('impn').textContent=Object.keys(CARDS).length?Object.keys(CARDS).length+' kaartjes geladen'+(REPO?' ('+REPO+' uit cards.json)':''):'';show('s-set')}
 const PMH={web:'Hey DJ speelt de muziek zelf af via Spotify. De Spotify-app hoeft niet open te staan. Na het wisselen naar deze stand één keer opnieuw inloggen.',remote:'Hey DJ stuurt de Spotify-app op je telefoon aan. Werkt niet op elke telefoon, omdat Android Spotify op de achtergrond kan stilzetten.',app:'Na elke scan opent Spotify even met het liedje. Veeg terug naar Hey DJ en tik op Toon liedje.'};
 function pmUI(){$('pmh').textContent=PMH[$('pm').value];$('devw').hidden=$('pm').value!=='remote'}
 $('pm').onchange=()=>{SET('pm',$('pm').value);pmUI()};
