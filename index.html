@@ -2,6 +2,7 @@
 <html lang="nl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Hey DJ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -21,25 +22,33 @@ input[type=text]{width:100%;max-width:420px;font:1rem monospace;padding:12px;bor
 .frame{position:relative;width:min(66vw,300px);aspect-ratio:1;border:3px solid #ffe49a;border-radius:18px;box-shadow:0 0 0 100vmax rgba(0,0,0,.6)}
 #s-go{text-align:center}#s-set{justify-content:flex-start}#hint{position:absolute;bottom:12vh;left:0;right:0;color:#ddd;text-shadow:0 1px 4px #000}
 #msg{min-height:1.5em;color:#999;margin:18px 0;max-width:340px}
-/* kaartje: zelfde maten als het geprinte kaartje van 60 mm (1 mm = var(--u)) */
+/* kaartje: zelfde maten en kleuren als het geprinte kaartje van 60 mm uit de kaartjes-maker (1 mm = var(--u)) */
 .card{position:relative;width:min(88vw,62vh,420px);aspect-ratio:1;container-type:size;border-radius:1.5%;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.7)}
-.card .c{--u:calc(100cqw / 60);position:relative;width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:calc(4.5*var(--u));overflow:hidden;color:#fff;font-family:Georgia,'Times New Roman',serif}
-.card .c::before{content:"";position:absolute;inset:calc(2*var(--u));border:calc(.35*var(--u)) solid rgba(255,215,120,.85);border-radius:calc(3*var(--u));pointer-events:none}
-.card .k0{background:radial-gradient(circle at 50% 35%,#e04a4f 0,#b3202b 55%,#7c0f1b 100%)}.card .k1{background:radial-gradient(circle at 50% 35%,#3f9b5f 0,#1f6b3c 55%,#123f25 100%)}.card .k2{background:radial-gradient(circle at 50% 35%,#a63a5a 0,#7a1f3d 55%,#4a1026 100%)}.card .k3{background:radial-gradient(circle at 50% 35%,#b8791a 0,#8a5208 55%,#5e3604 100%)}
-.card .z5::before{display:none}
+.card .c{--u:calc(100cqw / 60);--ink:#7c0f1b;position:relative;width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:calc(8*var(--u)) calc(4.5*var(--u)) calc(4.5*var(--u));overflow:hidden;color:#fff;font-family:Georgia,'Times New Roman',serif}
+.card .c::before{content:"";position:absolute;inset:calc(2*var(--u));border:calc(0.35*var(--u)) solid rgba(255,215,120,.85);border-radius:calc(3*var(--u));pointer-events:none}
+.card .k0{--ink:#7c0f1b;background:radial-gradient(circle at 50% 35%,#e04a4f 0,#b3202b 55%,#7c0f1b 100%)}.card .k1{--ink:#123f25;background:radial-gradient(circle at 50% 35%,#3f9b5f 0,#1f6b3c 55%,#123f25 100%)}.card .k2{--ink:#4a1026;background:radial-gradient(circle at 50% 35%,#a63a5a 0,#7a1f3d 55%,#4a1026 100%)}.card .k3{--ink:#5e3604;background:radial-gradient(circle at 50% 35%,#b8791a 0,#8a5208 55%,#5e3604 100%)}
+.card .z5::before,.card .z6::before{display:none}
 .card .z5.k0{background:radial-gradient(circle at 50% 42%,#3b1a1c 0,#1c0c0f 58%,#0c0507 100%)}.card .z5.k1{background:radial-gradient(circle at 50% 42%,#173327 0,#0b1a13 58%,#050c09 100%)}.card .z5.k2{background:radial-gradient(circle at 50% 42%,#1d2740 0,#0e1424 58%,#060914 100%)}.card .z5.k3{background:radial-gradient(circle at 50% 42%,#3a2a14 0,#1c1409 58%,#0d0904 100%)}
+/* ontwerp 6: lichte antwoordkant, tint per vel (p0-p3) */
+.card .z6{--p1:#fffaf0;--p2:#fbf0dc;--p3:#f2e0c2;background:radial-gradient(circle at 50% 55%,var(--p1) 0,var(--p2) 60%,var(--p3) 100%)!important;color:#2b1a12}
+.card .z6.p1{--p1:#fff6f3;--p2:#fbe3dd;--p3:#f2cfc6}.card .z6.p2{--p1:#f8fbf2;--p2:#e9f1dd;--p3:#d9e6c6}.card .z6.p3{--p1:#f6f9fd;--p2:#e4edf8;--p3:#d2e0f0}
 .card .deco{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .card .ar,.card .yr,.card .ti{position:relative;z-index:1;width:100%;display:flex;justify-content:center;overflow:hidden}
-.card .ar{font:700 calc(3.6*var(--u))/1.15 Georgia,serif;height:calc(12.6*var(--u));align-items:flex-end}
-.card .yr{font:700 calc(12*var(--u))/1 Georgia,serif;height:calc(13*var(--u));align-items:center;color:#ffe49a;text-shadow:0 calc(.4*var(--u)) 0 rgba(0,0,0,.35)}
-.card .z5 .yr{color:#ffd78a;text-shadow:0 0 calc(1.6*var(--u)) rgba(255,170,60,.55),0 calc(.4*var(--u)) 0 rgba(0,0,0,.5)}
-.card .ti{font:italic calc(3.2*var(--u))/1.15 Georgia,serif;height:calc(11.2*var(--u));align-items:flex-start}
-.card .ar>span,.card .ti>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;text-align:center;width:100%}
-.card .act{position:absolute;z-index:1;bottom:calc(4.2*var(--u));left:50%;transform:translateX(-50%);width:calc(51*var(--u));box-sizing:border-box;display:flex;align-items:center;justify-content:flex-start;gap:calc(1.8*var(--u));white-space:nowrap;padding:calc(.8*var(--u)) calc(2.8*var(--u)) calc(.8*var(--u)) calc(.8*var(--u));background:rgba(0,0,0,.28);border-radius:calc(5*var(--u))}
-.card .z5 .act{background:rgba(255,255,255,.08);border:calc(.2*var(--u)) solid rgba(255,215,138,.35)}
-.card .ic{width:calc(8*var(--u));height:calc(8*var(--u));border-radius:50%;background:#fff;color:#1a1a1a;display:flex;align-items:center;justify-content:center;flex:none}
+.card .yr{font:700 calc(17*var(--u))/.95 'Titillium Web','Segoe UI',Arial,sans-serif;letter-spacing:calc(-0.2*var(--u));height:calc(15.5*var(--u));align-items:center;color:#ffe49a;text-shadow:0 calc(0.4*var(--u)) 0 rgba(0,0,0,.35)}
+.card .z5 .yr{color:#ffd78a;text-shadow:0 0 calc(1.6*var(--u)) rgba(255,170,60,.55),0 calc(0.4*var(--u)) 0 rgba(0,0,0,.5)}
+.card .z6 .yr{color:var(--ink);text-shadow:none}
+.card .ar{font:600 calc(4.8*var(--u))/1.1 'Titillium Web','Segoe UI',Arial,sans-serif;height:calc(10.6*var(--u));align-items:flex-end}
+.card .ti{font:italic 400 calc(4.4*var(--u))/1.12 'Titillium Web','Segoe UI',Arial,sans-serif;height:calc(9.9*var(--u));align-items:flex-start}
+.card .ar>span,.card .ti>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;text-align:center;width:100%;text-wrap:balance}
+.card .ti>span{padding:0 calc(0.8*var(--u));box-sizing:border-box;word-break:keep-all}
+.card .act{position:absolute;z-index:1;bottom:calc(4.2*var(--u));left:50%;transform:translateX(-50%);width:calc(51*var(--u));box-sizing:border-box;display:flex;align-items:center;justify-content:flex-start;gap:calc(1.8*var(--u));white-space:nowrap;padding:calc(0.8*var(--u)) calc(2.8*var(--u)) calc(0.8*var(--u)) calc(0.8*var(--u));background:rgba(0,0,0,.28);border-radius:calc(5*var(--u))}
+.card .z5 .act{background:rgba(255,255,255,.08);border:calc(0.2*var(--u)) solid rgba(255,215,138,.35)}
+.card .z6 .act{background:#fff;border:calc(0.25*var(--u)) solid var(--ink)}
+.card .ic{width:calc(8*var(--u));height:calc(8*var(--u));border-radius:50%;background:#fff;color:#1a1a1a;display:flex;align-items:center;justify-content:center;flex:none;box-sizing:content-box}
+.card .z6 .ic{border:calc(0.25*var(--u)) solid var(--ink);color:var(--ink)}
 .card .ic svg{width:calc(6.2*var(--u));height:calc(6.2*var(--u))}
-.card .al{font:700 calc(2.9*var(--u))/1.1 Georgia,serif;color:#ffe49a;text-align:center;flex:1}
+.card .al{font:600 calc(3.6*var(--u))/1.1 'Titillium Web','Segoe UI',Arial,sans-serif;color:#ffe49a;text-align:center;flex:1}
+.card .z6 .al{color:var(--ink)}
 .note{margin-top:12px;color:#777;font-size:.85rem}
 .play{font-size:4rem;opacity:.25;margin-bottom:28px}
 .stack{display:flex;flex-direction:column;gap:12px;width:min(84vw,360px);margin-top:18px}.stack button{width:100%;font-size:1.25rem;padding:18px 20px;border-radius:18px}.stack button.big{font-size:1.5rem;padding:22px 20px}
@@ -277,8 +286,16 @@ function pattern(n,front){
     const at=ic[0]==='s'?'fill="none" stroke="#fff" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round"':'fill="#fff" stroke="#fff" stroke-width=".25" stroke-linejoin="round"';
     s+=`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${sc})" opacity="${front?.32:.2}" ${at}>${ic[1]}</g>`});
   return s}
-function backDeco(z5,n,corners){
-  if(z5)return garBack(n);
+function garBackLight(n){const rnd=g5rng(n+500);let s=G5;
+  const top=[];for(let x=-1;x<=61;x+=.55)top.push([x,2.4+Math.sin(x/9)*.6]);
+  s+=g5pine(top,rnd,2.6);
+  const tl=[];for(let x=3;x<=57;x+=4.2)tl.push([x,2.6+Math.sin(x/9)*.6]);
+  let core='';tl.forEach(([x,y])=>{const X=(x+(rnd()-.5)*3).toFixed(2),Y=(y+(rnd()-.5)*3).toFixed(2);core+=`<circle cx="${X}" cy="${Y}" r=".75" fill="#ffb347" opacity=".35"/><circle cx="${X}" cy="${Y}" r=".34" fill="#ffd27a"/>`});s+=core;
+  s+=g5ball(13,6.2,1.05,'r')+g5ball(47,6.4,1.05,'g')+g5ball(30,6.6,.95,'y')+g5bow(4.2,3.6,.6,-25)+g5bow(55.8,3.6,.6,25);
+  return s}
+function backDeco(d,n,corners){
+  if(d==='5')return garBack(n);
+  if(d==='6')return garBackLight(n);
   let s='<rect x="3.6" y="3.6" width="52.8" height="52.8" rx="2" fill="none" stroke="#ffe49a" stroke-width=".15" stroke-dasharray=".8 .8" opacity=".6"/>'+pattern(n,false);
   if(corners)[[2,2],[58,2],[2,58],[58,58]].forEach(([x,y])=>{s+=`<path transform="translate(${x} ${y})" d="M0-2.8L.8-.8 2.8 0 .8.8 0 2.8-.8.8-2.8 0-.8-.8Z" fill="#ffe49a"/>`});
   return s}
@@ -291,17 +308,20 @@ async function showCard(){
     catch(e){c={artist:'Onbekend',title:'Kon gegevens niet ophalen',year:'?'}}}
   const a=c.act&&ACT[c.act];
   /* uiterlijk zoals geprint: ontwerp (d), kleur (k), volgnummer voor de versiering (n), hoeksterren (c) */
-  const lk=c.look||{d:'5',k:0,n:hashId(cur),c:0},z5=String(lk.d)==='5',n=+lk.n||0,k=(+lk.k||0)%4;
-  $('card').innerHTML=`<div class="c k${k}${z5?' z5':''}"><svg class="deco" viewBox="0 0 60 60" aria-hidden="true">${backDeco(z5,n,lk.c)}</svg><div class="ar"><span>${esc(c.artist)}</span></div><div class="yr">${esc(c.year)}</div><div class="ti"><span>${esc(c.title)}</span></div>`+
+  const lk=c.look||{d:'5',k:0,n:hashId(cur),c:0},d=String(lk.d),n=+lk.n||0,k=(+lk.k||0)%4,pv=(+lk.p||0)%4;
+  $('card').innerHTML=`<div class="c k${k}${d==='5'?' z5':d==='6'?' z6 p'+pv:''}"><svg class="deco" viewBox="0 0 60 60" aria-hidden="true">${backDeco(d,n,lk.c)}</svg><div class="ar"><span>${arH(c.artist)}</span></div><div class="yr">${esc(c.year)}</div><div class="ti"><span>${esc(c.title)}</span></div>`+
     (a?`<div class="act"><span class="ic">${actIcon(c.act)}</span><span class="al">${esc(a.l)}</span></div>`:'')+'</div>';
-  $('cnote').textContent=note;show('s-card');fitAct()}
+  $('cnote').textContent=note;show('s-card');fitAct();fitText();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitAct();fitText()})}
+/* zelfde regels als de kaartjes-maker: 'feat.' op een nieuwe regel als het niet past, te lange tekst kleiner tot het in 2 regels past */
+const arH=a=>esc(a).replace(/\s+(ft\.|feat\.|featuring)\s+/i,' $1 <br class="ftb">');
+function fitText(){$('card').querySelectorAll('.ar>span,.ti>span').forEach(sp=>{sp.style.fontSize='';sp.style.display='block';const br=sp.querySelector('.ftb');if(br){br.style.display='none';const lh=parseFloat(getComputedStyle(sp).lineHeight);if(sp.offsetHeight>lh*1.5)br.style.display=''}const H=sp.parentNode.clientHeight;let f=100;while(sp.offsetHeight>H+1&&f>60){f-=4;sp.style.fontSize=f+'%'}sp.style.display=''})}
 const actIcon=a=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ACT[a].s}</svg>`;
 /* zelfde regel als de kaartjes-maker: actiebalk zo breed als de langste actie */
 function fitAct(){const box=$('card').querySelector('.c'),act=box&&box.querySelector('.act');if(!act)return;
   const p=document.createElement('div');p.className='act';p.style.cssText='visibility:hidden;left:0;top:0;bottom:auto;transform:none;width:auto';box.appendChild(p);
   let w=0;Object.keys(ACT).forEach(x=>{p.innerHTML=`<span class="ic">${actIcon(x)}</span><span class="al">${esc(ACT[x].l)}</span>`;w=Math.max(w,p.getBoundingClientRect().width)});
   p.remove();if(w)act.style.width=(w/box.getBoundingClientRect().width*100).toFixed(3)+'%'}
-addEventListener('resize',()=>{if($('s-card').classList.contains('on'))fitAct()});
+addEventListener('resize',()=>{if($('s-card').classList.contains('on')){fitAct();fitText()}});
 
 /* ---------- scannen ---------- */
 const parse=t=>{const m=/(?:spotify:track:|open\.spotify\.com\/(?:intl-[a-z]+\/)?track\/)([A-Za-z0-9]{22})/.exec(t||'');return m&&m[1]};
